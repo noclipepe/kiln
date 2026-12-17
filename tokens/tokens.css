@@ -1,0 +1,11 @@
+/* Kiln: shared tokens. Every engine and component reads these; set them once per page (or per section). */
+:root{
+  /* palette: one surface family, one ink, one accent */
+  --kit-bg:#0d1016; --kit-surface:#161a22; --kit-ink:#f3f1ec; --kit-ink-2:rgb(243 241 236/.62); --kit-line:rgb(243 241 236/.14); --kit-accent:#ff6a3d;
+  /* radius: one scale; components use these, never their own numbers */
+  --kit-r-s:10px; --kit-r-m:18px; --kit-r-l:28px; --kit-r-pill:999px;
+  /* timing: one tempo. Motion.style(...) rewrites these per style */
+  --kit-t-fast:140ms; --kit-t:320ms; --kit-t-slow:620ms; --kit-stagger:28ms;
+  --kit-ease:cubic-bezier(.2,.8,.2,1); --kit-ease-in:cubic-bezier(.5,0,.9,.4);
+  --kit-stiffness:260; --kit-damping:24; --kit-distance:14px;
+}

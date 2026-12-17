@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slices</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#c{position:fixed;inset:0}#ui{position:fixed;left:12px;bottom:12px;font:600 12px ui-monospace,Consolas,monospace;color:#fff;text-shadow:0 1px 3px #000;display:flex;gap:10px;align-items:center}#ui button{font:inherit;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgb(255 255 255/.5);background:rgb(0 0 0/.35);color:#fff;cursor:pointer}</style></head>
+<body><div id="c"></div><div id="ui"><span id="info"></span><button id="prev">seed -</button><button id="next">seed +</button><button id="rec">record loop (webm)</button></div>
+<script src="slices.js"></script>
+<script>
+// Standalone player. Query: ?seed=7  or  ?source=waves&slicing=rings&behaviors=lens,delay&palette=lagoon&count=12&period=8   &ui=0 hides the controls
+const Q = new URLSearchParams(location.search), o = {};
+for (const [k, v] of Q) { if (k === "ui") continue; o[k] = k === "behaviors" || k === "colors" ? v.split(",").map((c) => (k === "colors" && c[0] !== "#" ? "#" + c : c)) : isNaN(+v) ? v : +v; }
+if (o.seed == null) o.seed = 1;
+const S = (window.S = Slices.create("#c", Object.assign({ pixelRatio: 2 }, o)));
+const info = document.getElementById("info"), show = () => { const p = S.options; info.textContent = "seed " + p.seed + " · " + p.source + " / " + p.slicing + " / " + p.behaviors.join("+") + " · " + p.period + "s"; };
+show(); if (Q.get("ui") === "0") document.getElementById("ui").style.display = "none";
+const go = (d) => { const u = new URL(location.href); u.search = "?seed=" + Math.max(0, S.options.seed + d); location.href = u.href; };
+document.getElementById("prev").onclick = () => go(-1); document.getElementById("next").onclick = () => go(1);
+document.getElementById("rec").onclick = async () => { const b = await S.record({ loops: 1 }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "slices-" + S.options.seed + ".webm"; a.click(); };
+</script></body></html>

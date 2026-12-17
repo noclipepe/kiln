@@ -1,0 +1,51 @@
+# Kiln
+by [noclipepe](https://github.com/noclipepe) · [Cheat sheet](docs/cheatsheet.html) · [API](API.md)
+
+Give your AI agent a reference image. Get a finished, working UI in that style, with real refracting glass and animated backgrounds.
+
+<!-- ![Ember & Oak coffee shop](assets/hero-ember.gif) -->
+<!-- ![Hush music player](assets/hush.gif) -->
+<!-- ![Animated background films](assets/films.gif) -->
+
+## Install
+
+Choose one personal install. Both paths follow the official skill directories linked below.
+
+**[Claude Code](https://code.claude.com/docs/en/skills)** — invoke with `/kiln`.
+
+```sh
+git clone --depth 1 https://github.com/noclipepe/kiln.git "$HOME/.claude/skills/kiln"
+```
+
+**[Codex](https://learn.chatgpt.com/docs/build-skills)** — invoke with `$kiln`.
+
+```sh
+git clone --depth 1 https://github.com/noclipepe/kiln.git "$HOME/.agents/skills/kiln"
+```
+
+**Manual install** — copy the whole extracted folder to `~/.claude/skills/kiln/` or `~/.agents/skills/kiln/`. Put `SKILL.md` directly inside `kiln/`. Start a new session.
+
+Use Node.js 22+ and Chrome or Edge for the build and screenshot tools. Image measurements require Python and Pillow. Video export requires ffmpeg on your PATH.
+
+## Try it
+
+> Build a warm, calm landing page for Ember & Oak with fluted glass, three coffees with prices and an order button.
+
+> Use the attached image at distance “inspired” to build Hush, a music player with a working scrubber and play button.
+
+> Export seed 12 as a seamless eight-second background loop in MP4 at 1920 × 1080 and 30 fps.
+
+## Parts
+
+| Part | What you get |
+| --- | --- |
+| Glass | Liquid, fluted, frosted, blocks, rain, dichroic, cathedral, bubble and lenticular |
+| Placements | Headers, docks, cards, buttons, sliders, toggles, sheets and more |
+| Films | Seeded gradients, custom palettes, looping video export |
+| Motion | Entrances, presses, springs, morphs and page transitions |
+
+Real refraction requires Chromium. Other browsers get frosted glass.
+
+Open [the cheat sheet](docs/cheatsheet.html) locally for interactive examples and prompts.
+
+[MIT](LICENSE) · [Third-party credits](CREDITS.md)

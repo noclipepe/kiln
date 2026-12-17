@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln cheat sheet</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0d1016;--card:#151a23;--ink:#f3f1ec;--ink2:rgb(243 241 236/.66);--line:rgb(243 241 236/.14);--acc:#ffb057}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Segoe UI Variable Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:0 auto;padding:56px 24px 96px}
+h1{font:800 44px/1.05 "Segoe UI Variable Display","Inter",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 12px}
+h2{font:750 26px/1.15 "Segoe UI Variable Display","Inter",system-ui,sans-serif;letter-spacing:-.02em;margin:64px 0 6px}
+h3{font-size:16px;margin:0 0 2px}
+p{margin:0 0 12px;color:var(--ink2);max-width:68ch}
+.lead{font-size:19px;color:var(--ink)}
+code,.say{font:500 13px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace}
+code{background:rgb(255 255 255/.07);padding:2px 6px;border-radius:6px;white-space:nowrap}
+.say{display:block;margin:6px 0 0;padding:8px 10px;border-radius:8px;background:rgb(255 176 87/.1);color:var(--acc);border:1px solid rgb(255 176 87/.25);white-space:normal;cursor:copy}
+.say::before{content:"say  ";opacity:.6}
+.say.ok::after{content:"  copied";opacity:.7}
+pre{margin:12px 0;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:auto;font:500 13px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:650}
+.wide{overflow-x:auto}
+/* live glass */
+.stage{position:relative;border-radius:22px;overflow:hidden;padding:20px;margin:16px 0;background:linear-gradient(112deg,#10203c 0 14%,#ff7a45 14.3% 27%,#27124a 27.3% 44%,#35d6c4 44.3% 56%,#1a2a5c 56.3% 72%,#f4e04d 72.3% 82%,#4a1838 82.3%)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pane{all:unset;box-sizing:border-box;display:block;width:100%;height:150px;border-radius:20px;cursor:pointer;text-align:left;vertical-align:top}
+.pane:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+.cap div{padding:4px 2px 12px}
+.cap p{font-size:14px;margin:0}
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.film{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#000}
+.film span{position:absolute;left:8px;bottom:6px;z-index:2;font:600 11px ui-monospace,Consolas,monospace;text-shadow:0 1px 3px #000}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#dock button{font:600 14px system-ui}
+.rules li{margin:0 0 8px;color:var(--ink2)}.rules b{color:var(--ink)}
+@media (max-width:760px){.types,.cap{grid-template-columns:1fr 1fr}.films{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Kiln cheat sheet</h1>
+<p class="lead">What to say to your AI agent, and what you get. The examples run Kiln live. Click an orange line to copy it.</p>
+
+<h2>Start here</h2>
+<p>Install Kiln as a skill (see README.md), then describe what you need in one sentence. Add words from this page to steer it.</p>
+<span class="say">Use Kiln. A pricing page for a weather app, fluted glass, calm and cold.</span>
+<span class="say">Apply Kiln to dashboard.html. Keep the layout and every control.</span>
+<span class="say">Use Kiln with this screenshot as a reference, distance "inspired". A music player screen.</span>
+
+<h2>Nine kinds of glass</h2>
+<p>Each one really bends what is behind it (in Chrome, Edge and other Chromium browsers; elsewhere it becomes frosted glass). Click a pane to see its transition.</p>
+<div class="stage"><div class="types" id="types"></div></div>
+<div class="cap" id="caps"></div>
+<pre>Glass.apply(el, { type: "fluted" })        // or in markup:  &lt;div data-glass-type="fluted"&gt;</pre>
+
+<h2>Where glass goes</h2>
+<div class="stage"><div class="row">
+  <nav id="dock" aria-label="Example dock"><button aria-current="true">Home</button><button>Search</button><button>Library</button></nav>
+  <button id="btn">Button</button><button id="tg" aria-checked="true" aria-label="Example toggle"></button>
+  <div id="sl" aria-label="Example slider" style="flex:1;min-width:180px"></div><span id="slv" style="font:600 13px ui-monospace,Consolas,monospace;min-width:3ch;text-shadow:0 1px 3px #000">60</span>
+</div></div>
+<div class="wide"><table>
+<tr><th>Say</th><th>You get</th><th>Code</th></tr>
+<tr><td>glass dock / tab bar</td><td>A floating bar; a pill slides to the active item.</td><td><code>GlassUI.dock(nav)</code></td></tr>
+<tr><td>glass header on scroll</td><td>A sticky header that turns to glass once the page scrolls under it.</td><td><code>GlassUI.header(el)</code></td></tr>
+<tr><td>lens that follows the pointer</td><td>A magnifier that tracks the cursor.</td><td><code>GlassUI.lens({ size: 140 })</code></td></tr>
+<tr><td>glass card over a photo</td><td>A caption card on top of an image, video or gradient film.</td><td><code>GlassUI.card(el)</code></td></tr>
+<tr><td>glass modal / sheet / toast</td><td>Overlays. A modal can grow out of the button that opened it.</td><td><code>GlassUI.modal(el).open(button)</code></td></tr>
+<tr><td>glass controls</td><td>Button, toggle, segmented control, slider. Keyboard and screen-reader ready.</td><td><code>GlassUI.slider(el)</code></td></tr>
+<tr><td>glass type</td><td>Letters made of glass.</td><td><code>GlassUI.type(heading)</code></td></tr>
+<tr><td>edge and highlight only</td><td>The rim light without refraction, for quiet panels.</td><td><code>GlassUI.edge(el)</code></td></tr>
+<tr><td>button that flows into a menu</td><td>The button's body morphs into the menu and back.</td><td><code>GlassUI.morph(button, menu)</code></td></tr>
+</table></div>
+<p>Add a type to any of them: <code>GlassUI.dock(nav, { type: "dichroic" })</code>. Sliders fire <code>input</code> and <code>change</code> events with <code>event.detail.value</code> from 0 to 1.</p>
+
+<h2>Sliced-gradient films</h2>
+<p>Animated backgrounds that loop seamlessly. A film is three choices: a colour source, a way of slicing it, and what each slice does. A seed number picks all three, and the same seed always gives the same film.</p>
+<div class="films" id="films"></div>
+<div class="wide"><table>
+<tr><th>Layer</th><th>Words</th></tr>
+<tr><td>source</td><td>blobs, mesh, waves, noise</td></tr>
+<tr><td>slicing</td><td>vertical, horizontal, grid, brick, radial, rings, strips</td></tr>
+<tr><td>behaviours</td><td>lens, delay, iron, mirror, hue (any mix)</td></tr>
+<tr><td>palette</td><td>ember, lagoon, citrus, orchid, dune, polar, signal, moss, grape, steel, coral, ink, or your own colours</td></tr>
+</table></div>
+<span class="say">Hero background: sliced gradient, seed 12, in our brand colours.</span>
+<span class="say">Hero background: waves sliced into rings, with lens and delay, lagoon palette, 10 second loop.</span>
+<pre>Slices.create("#hero", { seed: 12 })
+Slices.create("#hero", { source: "waves", slicing: "rings", behaviors: ["lens", "delay"], palette: "lagoon" })
+node generator/render.mjs loop.mp4 seed=12 seconds=8 size=1920x1080     // export a loop video</pre>
+
+<h2>Motion</h2>
+<p>One call tunes all movement to a material, so everything on the page moves the same way.</p>
+<div class="wide"><table>
+<tr><th>Say</th><th>You get</th><th>Code</th></tr>
+<tr><td>motion like liquid / fluted / frosted…</td><td>Springs, durations and entrances tuned to that glass.</td><td><code>Motion.style("liquid")</code></td></tr>
+<tr><td>things enter one after another</td><td>Staggered entrance and exit.</td><td><code>Motion.enter(".card")</code></td></tr>
+<tr><td>springy press and hover</td><td>Controls give under the pointer and spring back.</td><td><code>Motion.press("button")</code></td></tr>
+<tr><td>animate the list when it changes</td><td>Items slide when added, removed or reordered.</td><td><code>Motion.list(ul)</code></td></tr>
+<tr><td>this row opens into that card</td><td>Shared-element morph.</td><td><code>Motion.morph(row, card)</code></td></tr>
+<tr><td>page transitions</td><td>Old view leaves, new view arrives.</td><td><code>Motion.page(changeFn)</code></td></tr>
+</table></div>
+
+<h2>Working from a reference image</h2>
+<p>Kiln reads a reference for its qualities (temperature, density, rhythm, contrast, material, light, mood, type) and never copies its layout. You choose how far to move from it.</p>
+<div class="wide"><table>
+<tr><th>Distance</th><th>What it keeps</th></tr>
+<tr><td>close</td><td>The palette and the material. Your product, their look.</td></tr>
+<tr><td>inspired (default)</td><td>Two or three qualities. Everything else is new.</td></tr>
+<tr><td>far</td><td>One quality, plus one unexpected second source of its own.</td></tr>
+</table></div>
+<span class="say">Use Kiln with these two references blended, distance "far". A booking screen for a climbing gym.</span>
+
+<h2>Three rules Kiln follows</h2>
+<ul class="rules">
+<li><b>Glass goes where something real is behind it.</b> A film, a photo, cover art, scrolling content. Over text it turns frosted; with nothing behind it, a plain surface is used.</li>
+<li><b>One textured layer per area.</b> One film, one waveform, one pattern. Everything around it stays flat.</li>
+<li><b>Glass is not nested.</b> A glass control goes beside or on top of a glass pane, not inside it.</li>
+</ul>
+</main>
+
+<script src="../styles/liquid-glass/liquid-glass.js"></script>
+<script src="../styles/glass/glass.js"></script>
+<script src="../motion/motion.js"></script>
+<script src="../styles/glass/placements.js"></script>
+<script src="../generator/slices.js"></script>
+<script>
+const INFO = {
+  liquid: ["Clear and thick; bends at the rim.", "liquid glass"], fluted: ["Vertical ribs, each a squeezed slice.", "fluted glass"],
+  frosted: ["Matte, with a clear pattern cut through.", "frosted glass with a dot pattern cut out"], blocks: ["A wall of blocks, each its own lens.", "glass blocks"],
+  rain: ["Misted glass; drops refract and run down.", "rain on glass"], dichroic: ["Iridescent; colour shifts with the pointer.", "dichroic glass"],
+  cathedral: ["Wavy old-window glass.", "cathedral glass"], bubble: ["Bubbles trapped in the glass.", "bubble glass"], lenticular: ["Fine ridges; the picture shifts with the angle.", "lenticular glass"] };
+const types = document.getElementById("types"), caps = document.getElementById("caps");
+Glass.types.forEach((t) => {
+  const b = document.createElement("button"); b.className = "pane"; b.setAttribute("aria-label", t + " glass: play its transition"); b.innerHTML = '<span style="display:block;padding:12px 14px;font:700 12px ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px #000">' + t + "</span>"; types.appendChild(b);
+  const g = Glass.apply(b, { type: t }); b.addEventListener("click", () => g.play(0.9));
+  const c = document.createElement("div"); c.innerHTML = "<h3>" + t + "</h3><p>" + INFO[t][0] + '</p><span class="say">' + INFO[t][1] + "</span>"; caps.appendChild(c);
+});
+Motion.style("liquid");
+GlassUI.dock("#dock", { type: "liquid" }); GlassUI.button("#btn", { type: "liquid" }); GlassUI.toggle("#tg", { type: "liquid" });
+GlassUI.slider("#sl", { type: "fluted", value: 0.6 });
+document.getElementById("sl").addEventListener("input", (e) => { document.getElementById("slv").textContent = Math.round(e.detail.value * 100); });
+const films = document.getElementById("films");
+[12, 6, 2, 9].forEach((s) => { const d = document.createElement("div"); d.className = "film"; films.appendChild(d); const o = Slices.create(d, { seed: s }).options;
+  d.insertAdjacentHTML("beforeend", "<span>seed " + s + " · " + o.source + " / " + o.slicing + "</span>"); });
+document.addEventListener("click", (e) => { const s = e.target.closest(".say"); if (!s || !navigator.clipboard) return; navigator.clipboard.writeText(s.textContent).then(() => { s.classList.add("ok"); setTimeout(() => s.classList.remove("ok"), 1200); }); });
+</script>
+</body>
+</html>
