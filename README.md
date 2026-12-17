@@ -3,9 +3,13 @@ by [noclipepe](https://github.com/noclipepe) · [Cheat sheet](docs/cheatsheet.ht
 
 Give your AI agent a reference image. Get a finished, working UI in that style, with real refracting glass and animated backgrounds.
 
-<!-- ![Ember & Oak coffee shop](assets/hero-ember.gif) -->
-<!-- ![Hush music player](assets/hush.gif) -->
-<!-- ![Animated background films](assets/films.gif) -->
+[![Kiln](assets/hero.jpg)](https://noclipepe.com/kiln/)
+
+**[See it in motion: noclipepe.com/kiln](https://noclipepe.com/kiln/)**
+
+| Ember & Oak | Water on a poster | Animated backgrounds |
+| --- | --- | --- |
+| ![Ember & Oak, fluted glass landing page](assets/ember.jpg) | ![Music player with liquid glass drops](assets/drops.jpg) | ![Sliced-gradient background films](assets/films.jpg) |
 
 ## Install
 
