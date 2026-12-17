@@ -31,6 +31,14 @@ git clone --depth 1 https://github.com/noclipepe/kiln.git "$HOME/.agents/skills/
 
 Use Node.js 22+ and Chrome or Edge for the build and screenshot tools. Image measurements require Python and Pillow. Video export requires ffmpeg on your PATH.
 
+## Guide
+
+1. **Install** with the command above and start a new session. Kiln loads by itself when you ask for a UI. Call it directly with `/kiln` (Claude Code) or `$kiln` (Codex).
+2. **Describe the page in one line**: what it is, what it needs, the mood. Name a glass if you want one (`fluted`, `liquid`, `frosted`, `blocks`, `rain`, `dichroic`, `cathedral`, `bubble`, `lenticular`) or let Kiln choose.
+3. **Or attach a reference image** and add a distance: `close` keeps its look, `inspired` keeps a few qualities, `far` keeps one and invents the rest. Kiln never copies the layout.
+4. **Add a moving background**: "a sliced gradient background", or "hero background, seed 12, in our brand colours". For video: "export seed 12 as an 8 second MP4 loop".
+5. **Open the page in Chrome or Edge.** The glass refracts in Chromium browsers; Safari and Firefox show frosted glass. The agent checks its own screenshots before handing the page back.
+
 ## Try it
 
 > Build a warm, calm landing page for Ember & Oak with fluted glass, three coffees with prices and an order button.
